@@ -23,7 +23,6 @@ public class CubeSplitter : MonoBehaviour
 
     private void TrySplit()
     {
-        // Проверка шанса разделения
         float randomValue = Random.value;
 
         if (randomValue <= splitChance)
@@ -40,41 +39,22 @@ public class CubeSplitter : MonoBehaviour
 
         for (int i = 0; i < cubesCount; i++)
         {
-            // Создаем копию
             GameObject newCube = GameObject.CreatePrimitive(PrimitiveType.Cube);
-
-            // Позиция около исходного куба
             newCube.transform.position =
                 transform.position + Random.insideUnitSphere * 0.5f;
-
-            // Размер в 2 раза меньше
             newCube.transform.localScale = transform.localScale / 2f;
-
-            // Случайный цвет
             Renderer renderer = newCube.GetComponent<Renderer>();
-
             renderer.material = new Material(Shader.Find("Standard"));
             renderer.material.color = Random.ColorHSV();
-
-            // Rigidbody + гравитация
             Rigidbody rigidbody = newCube.AddComponent<Rigidbody>();
             rigidbody.useGravity = true;
-
-            // Добавляем этот же скрипт
             CubeSplitter splitter = newCube.AddComponent<CubeSplitter>();
-
-            // Передаем настройки
             splitter.minCubes = minCubes;
             splitter.maxCubes = maxCubes;
-
             splitter.explosionForce = explosionForce;
             splitter.explosionRadius = explosionRadius;
             splitter.upwardsModifier = upwardsModifier;
-
-            // Уменьшаем шанс в 2 раза
             splitter.splitChance = splitChance / 2f;
-
-            // Взрывная сила
             rigidbody.AddExplosionForce(
                 explosionForce,
                 transform.position,
